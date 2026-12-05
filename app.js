@@ -45,7 +45,7 @@ try {
 async function api(path, params = {}) {
   const url = new URL(BASE + path);
   url.searchParams.set("api_key", API_KEY);
-  url.searchParams.set("language", "en-US");
+  // url.searchParams.set("language", "en-US");
   Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
   const res = await fetch(url);
   if (!res.ok) throw new Error(`TMDB error ${res.status}`);
@@ -111,7 +111,7 @@ function renderCards(items) {
     const poster = node.querySelector(".poster");
     const badge = poster.querySelector("span");
 
-    if (item.poster) poster.style.setProperty("--poster", `url(${item.poster})`);
+    poster.style.setProperty("--poster", `url(${item.poster})`);
     badge.textContent = `★ ${item.rating.toFixed(1)}`;
     badge.className = ratingClass(item.rating);
 

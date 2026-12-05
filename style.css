@@ -66,7 +66,7 @@ input {
   display: flex;
   align-items: center;
   gap: 2rem;
-  padding-block: 0.9rem;
+  padding-block: 0.5rem;
 }
 .logo {
   display: inline-flex;
@@ -116,8 +116,7 @@ input {
   background: none;
   border: 0;
   outline: 0;
-  width: 200px;
-  padding-block: 0.55rem;
+  padding: 8px;
 }
 .search input::placeholder {
   color: var(--muted);
@@ -136,9 +135,6 @@ input {
 .search button:hover {
   color: var(--accent);
 }
-.search:focus-within {
-  border-color: var(--accent);
-}
 
 .menu-toggle {
   display: none;
@@ -151,19 +147,16 @@ input {
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  min-height: 62vh;
+  min-height: 60vh;
   display: flex;
   align-items: flex-end;
   padding-block: 4rem 3.5rem;
   background:
     linear-gradient(
-      to top,
-      var(--bg) 4%,
-      rgba(13, 15, 23, 0.35) 60%,
-      rgba(13, 15, 23, 0.8)
+      40deg, rgba(13, 15, 23, 0.89) ,
+      rgba(13, 15, 23, 0.7), transparent
     ),
-    var(--poster, none) center / cover no-repeat,
-    radial-gradient(120% 120% at 80% 0%, #2b3a67 0%, var(--bg) 70%);
+    var(--poster) center / cover no-repeat
 }
 .hero-inner {
   max-width: 1200px;
@@ -241,6 +234,7 @@ input {
   display: flex;
   gap: 0.6rem;
   overflow-x: auto;
+  justify-content: center;
   padding-bottom: 0.5rem;
   margin-bottom: 1.75rem;
   scrollbar-width: none;
