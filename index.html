@@ -10,22 +10,11 @@
       href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <!-- Order matters below! -->
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="responsive.css" />
   </head>
   <body>
-    <!--
-  JS HOOKS (ids for single elements, classes for repeated ones)
-
-  Header:  #menu-toggle  #site-nav  #search-form  #search-input  #nav-series  #nav-favorites
-  Hero:    #hero  .hero-genre  .hero-year  .hero-rating  .hero-title  .hero-text  #hero-watch  #hero-details
-  Grid:    #genre-filters .chip  #movie-grid  .card  #empty-state  #movie-card-template
-  Card:    .poster  .rating  .title  .year  .genre
-  Dialog:  #movie-dialog  #dialog-close  #dialog-title  .dialog-poster  .dialog-year  .dialog-genre
-           .dialog-rating  .dialog-overview  #dialog-favorite
-
-  Poster image: el.style.setProperty('--poster', `url(${src})`);
-  -->
-
     <!-- ============ HEADER ============ -->
     <header class="site-header">
       <div class="container header-inner">
