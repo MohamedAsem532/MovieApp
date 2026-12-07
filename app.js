@@ -23,15 +23,23 @@ const dialogFavorite = document.querySelector("#dialog-favorite");
 const heroWatch = document.querySelector("#hero-watch");
 const heroDetails = document.querySelector("#hero-details");
 const dialogTitle = document.querySelector("#dialog-title");
+const pagination = document.querySelector("#pagination");
+const prevPage = document.querySelector("#prev-page");
+const nextPage = document.querySelector("#next-page");
+const pageNumber = document.querySelector("#page-number");
 
+
+const MAX_PAGES = 500;
 // ---------- State ----------
 const state = {
-  mode: "movie", // "movie" | "tv"
+  mode: "movie",
   genre: "All",
   query: "",
-  view: "browse", // "browse" | "favorites"
+  view: "browse",
   items: [],
   current: null,
+  page: 1,        
+  totalPages: 1,   
 };
 const genreNames = {};
 let favorites = [];
@@ -83,17 +91,21 @@ async function fetchItems() {
   const type = state.mode;
   let data;
   if (state.query) {
-    data = await api(`/search/${type}`, { query: state.query });
+    data = await api(`/search/${type}`, { query: state.query , page: state.page }); // Search box
   } else if (state.genre !== "All") {
     data = await api(`/discover/${type}`, {
-      with_genres: GENRE_IDS[state.genre],
-      sort_by: "popularity.desc",
+      with_genres: GENRE_IDS[state.genre], // TMDB query paramater
+      sort_by: "popularity.desc", // default value for sort_by
+       page: state.page,
     });
   } else {
-    data = await api(`/${type}/popular`);
+    data = await api(`/${type}/popular` , { page: state.page });
   }
+  state.totalPages = Math.min(data.total_pages, MAX_PAGES);
   return data.results.map((r) => normalize(r, type));
 }
+
+
 
 // ---------- Rendering ----------
 function ratingClass(r) {
@@ -130,6 +142,18 @@ function renderCards(items) {
   });
   movieGrid.appendChild(frag);
 }
+function updatePagination() {
+  // no pages to show in "My list" or when there is only one page
+  if (state.view === "favorites" || state.totalPages <= 1) {
+    pagination.hidden = true;
+    return;
+  }
+
+  pagination.hidden = false;
+  pageNumber.textContent = state.page;
+  prevPage.disabled = state.page === 1;
+  nextPage.disabled = state.page === state.totalPages;
+}
 
 function renderHero(item) {
   if (!item) return;
@@ -153,6 +177,7 @@ async function refresh() {
       state.items = await fetchItems();
     }
     renderCards(state.items);
+    updatePagination();
   } catch (err) {
     console.error(err);
     movieGrid.innerHTML = "";
@@ -259,6 +284,8 @@ genreFilters.addEventListener("click", (e) => {
   state.query = "";
   searchInput.value = "";
   state.view = "browse";
+  state.page = 1;
+
   refresh();
 });
 
@@ -266,6 +293,7 @@ searchForm.addEventListener("submit", (e) => {
   e.preventDefault();
   state.query = searchInput.value.trim();
   state.view = "browse";
+  state.page = 1;
   refresh();
 });
 
@@ -276,6 +304,22 @@ dialog.addEventListener("click", (e) => {
   if (e.target === dialog) dialog.close(); // click on backdrop
 });
 dialogFavorite.addEventListener("click", toggleFavorite);
+
+prevPage.addEventListener("click", function () {
+  if (state.page > 1) {
+    state.page = state.page - 1;
+    refresh();
+    document.querySelector("#genre-filters").scrollIntoView({ behavior: "smooth" });
+  }
+});
+
+nextPage.addEventListener("click", function () {
+  if (state.page < state.totalPages) {
+    state.page = state.page + 1;
+    refresh();
+    document.querySelector("#genre-filters").scrollIntoView({ behavior: "smooth" });
+  }
+});
 
 // ---------- Init ----------
 (async function init() {
@@ -288,6 +332,7 @@ dialogFavorite.addEventListener("click", toggleFavorite);
     renderHero(state.items.find((i) => i.backdrop) || state.items[0]);
   }
   renderCards(state.items);
+  updatePagination();
   if (!state.items.length) {
     emptyState.textContent = "Could not load movies. Check your connection and try again.";
     emptyState.hidden = false;

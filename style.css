@@ -379,7 +379,24 @@ span.red{
   line-height: 1;
   cursor: pointer;
 }
-
+/* ---------- Pagination ---------- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 1rem;
+}
+#page-number {
+  min-width: 2.5rem;
+  text-align: center;
+  font-weight: 700;
+  color: var(--accent);
+}
+.pagination .btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
 /* ---------- Footer ---------- */
 .site-footer {
   background: #090b11;
