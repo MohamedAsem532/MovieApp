@@ -328,9 +328,19 @@ nextPage.addEventListener("click", function () {
     console.error(err);
     return [];
   });
-  if (state.items.length) {
-    renderHero(state.items.find((i) => i.backdrop) || state.items[0]);
+   let candidates = [];
+  for (const item of state.items) {
+    if (item.backdrop) {
+      candidates.push(item);
+    }
   }
+  if (candidates.length === 0) {
+    candidates = state.items;
+  }
+  const randomIndex = Math.floor(Math.random() * candidates.length);
+  renderHero(candidates[randomIndex]); // Random movie showing on trending now
+
+
   renderCards(state.items);
   updatePagination();
   if (!state.items.length) {
