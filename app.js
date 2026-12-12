@@ -146,9 +146,10 @@ function updatePagination() {
   // no pages to show in "My list" or when there is only one page
   if (state.view === "favorites" || state.totalPages <= 1) {
     pagination.hidden = true;
+    genreFilters.hidden = true;
     return;
   }
-
+  genreFilters.hidden = false;
   pagination.hidden = false;
   pageNumber.textContent = state.page;
   prevPage.disabled = state.page === 1;
