@@ -189,7 +189,9 @@ input {
 }
 .hero-text {
   color: #c9c7d6;
-  max-width: 52ch;
+  max-width: 30ch;
+  max-height: 8ch;
+  overflow: hidden;
   margin: 0 0 1.75rem;
 }
 .hero-actions {
